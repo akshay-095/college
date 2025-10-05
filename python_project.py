@@ -23,7 +23,7 @@ def updatescores(player):
 
 
 def winner(comchoice,userchoice):
-    if ((userchoice=='paper' and comchoice=='scissors') or (userchoice=='rock' and comchoice=='scissors') or (userchoice=='paper' and comchoice=='paper')):
+    if ((userchoice=='paper' and comchoice=='rock') or (userchoice=='rock' and comchoice=='scissors') or (userchoice=='scissors' and comchoice=='paper')):
         return 'user'
     elif (userchoice==comchoice):
         return 'draw'
@@ -39,13 +39,13 @@ def play():
         player=winner(comchoice,user)
         updatescores(player)
         if(player=='com' or player=='user'):
-            print(f'{player} HAS WON!!!')
+            print(f'{player.upper()} HAS WON!!!')
         else:
             print('ITS A DRAW!!!')
-        print(f'{score}\n')
-        choice=input('\nDo you wanna play again?(y-Yes/n-No):').lower()
-        if(choice!='y'):
-            print(f'\n{score}')
+        print(f"\nCurrent Scoreboard:\nUser: {score['user']} | Computer: {score['com']} | Draws: {score['draw']}\n")
+        play_again=input('\nDo you wanna play again?(y-Yes/n-No):').lower()
+        if(play_again!='y'):
+            print(f"\nFinal Scoreboard:\nUser: {score['user']} | Computer: {score['com']} | Draws: {score['draw']}\n")
             print('\nThanks for playing!!!\n')
             break
 play()
